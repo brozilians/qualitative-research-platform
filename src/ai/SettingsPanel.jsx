@@ -9,7 +9,7 @@ const btn = (primary) => ({ background: primary ? '#1A5C9E' : 'transparent', col
 
 export default function SettingsPanel() {
   const [s, setS] = useState(() => readSettings(localStorage));
-  const [open, setOpen] = useState(() => !hasKey(readSettings(localStorage)));
+  const [open, setOpen] = useState(false); // opens only when the user clicks the button
   const [test, setTest] = useState('');
   const set = (k, v) => setS(prev => ({ ...prev, [k]: v }));
   useEffect(() => { const h = () => setOpen(true); window.addEventListener('qrp-open-ai-settings', h); return () => window.removeEventListener('qrp-open-ai-settings', h); }, []);
